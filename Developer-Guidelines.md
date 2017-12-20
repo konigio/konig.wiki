@@ -16,3 +16,14 @@ Here are the steps you should take when working on an issue:
 3.  Merge any new changes from the `master` branch into your branch, and resolve any conflicts that might arise.
 3.  Run `mvn install` on the entire build to ensure that you did not break anything.
 4.  Submit a pull request.  The name of the pull request should be of the form `closes #{issue-number}`.  Example: `closes #615`
+
+# Updating Module Versions
+
+Use ``versions:set`` from the [versions-maven plugin](http://www.mojohaus.org/versions-maven-plugin/) to update the version of a package and all its modules.
+
+For example, to update the version of ``konig-parent`` and all its modules, run the following command
+
+```
+cd konig-parent
+mvn version:set -DnewVersion=2.0.0-8-SNAPSHOT
+```
