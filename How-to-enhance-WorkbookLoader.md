@@ -131,15 +131,15 @@ and stores it in the `Graph`.
 
 Here's a list of those methods...
 ```
-* `loadClassRow`
-* `loadGoogleCloudSqlInstanceRow`
-* `loadIndividualRowRow`
-* `loadLabelRow`
-* `loadOntologyRow`
-* `loadPropertyConstraintRow`
-* `loadPropertyRow`
-* `loadSettingsRow`
-* `loadShapeRow`
+* loadClassRow
+* loadGoogleCloudSqlInstanceRow
+* loadIndividualRowRow
+* loadLabelRow
+* loadOntologyRow
+* loadPropertyConstraintRow
+* loadPropertyRow
+* loadSettingsRow
+* loadShapeRow
 ```
 You'll need to add some code that reads the value for the new column you want to support.
 
