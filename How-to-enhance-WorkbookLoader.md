@@ -12,7 +12,7 @@ This class has a number of fields with getters and setters. The method responsib
 
 Use the following procedure to add support for a new column in the spreadsheet
 
-1. Add a static field for the column header
+1. Add a static field for the name that appears in the column header
 2. Declare a private field to the `Worker` that stores the position of that column.
 3. Set the value of the column position.
 4. Read data from a cell in the given column
