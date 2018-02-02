@@ -52,7 +52,7 @@ private int importsCol = UNDEFINED;
 
 By convention, these fields end with the suffix `Col`.  Add a new field for the column you want to support.
 
-# Set the value of the column position.
+## Set the value of the column position.
 
 There are nine different types of sheets that can appear in a workbook.  For each type of sheet there is a 
 method that reads the header row and stores the position of each column.
