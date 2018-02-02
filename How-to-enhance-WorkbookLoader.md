@@ -59,15 +59,15 @@ method that reads the header row and stores the position of each column.
 
 Here's the list of methods that store column positions for the various types of sheets:
 
-* `readClassHeader(sheet)`
-* `readGoogleCloudSqlHeader(sheet)`
-* `readIndividualHeader(sheet)`
-* `readLabelHeader(sheet)`
-* `readOntologyHeader(sheet)`
-* `readPropertyConstraintHeader(sheet)`
-* `readPropertyHeader(sheet)`
-* `readSettingHeader(sheet)`
-* `readShapeHeader(sheet)`
+* readClassHeader(sheet)
+* readGoogleCloudSqlHeader(sheet)
+* readIndividualHeader(sheet)
+* readLabelHeader(sheet)
+* readOntologyHeader(sheet)
+* readPropertyConstraintHeader(sheet)
+* readPropertyHeader(sheet)
+* readSettingHeader(sheet)
+* readShapeHeader(sheet)
 
 You'll need to modify the appropriate method for the type of sheet that contains the new column that you want to support.
 There are two things for you to do:
