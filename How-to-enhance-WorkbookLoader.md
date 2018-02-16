@@ -194,15 +194,15 @@ We discuss these steps in detail below.
 The `WorkbookLoader` class contains the following static fields:
 
 ```java
-	private static final int COL_NAMESPACE_URI = 0x1;
-	private static final int COL_CLASS_ID = 0x2;
-	private static final int COL_PROPERTY_PATH = 0x4;
-	private static final int COL_PROPERTY_ID = 0x4;
-	private static final int COL_INDIVIDUAL_ID = 0x8;
-	private static final int COL_SHAPE_ID = 0x10;
-	private static final int COL_SETTING_NAME = 0x20;
-	private static final int COL_INSTANCE_NAME = 0x40;
-	private static final int COL_LABEL = 0x80;
+private static final int COL_NAMESPACE_URI = 0x1;
+private static final int COL_CLASS_ID = 0x2;
+private static final int COL_PROPERTY_PATH = 0x4;
+private static final int COL_PROPERTY_ID = 0x4;
+private static final int COL_INDIVIDUAL_ID = 0x8;
+private static final int COL_SHAPE_ID = 0x10;
+private static final int COL_SETTING_NAME = 0x20;
+private static final int COL_INSTANCE_NAME = 0x40;
+private static final int COL_LABEL = 0x80;
 ```
 To this list, add a static field for each column that will be used to identify the new type of sheet.
 Typically, there will be a single column that is unique to the given type of sheet.  In that case, you'll 
@@ -222,15 +222,15 @@ backward compatibility.
 The `WorkbookLoader` class contains the following static fields:
 
 ```
-	private static final int SHEET_ONTOLOGY = COL_NAMESPACE_URI;
-	private static final int SHEET_CLASS = COL_CLASS_ID;
-	private static final int SHEET_PROPERTY = COL_PROPERTY_ID;
-	private static final int SHEET_INDIVIDUAL = COL_INDIVIDUAL_ID;
-	private static final int SHEET_SHAPE = COL_SHAPE_ID;
-	private static final int SHEET_PROPERTY_CONSTRAINT = COL_SHAPE_ID | COL_PROPERTY_PATH;
-	private static final int SHEET_SETTING = COL_SETTING_NAME;
-	private static final int SHEET_DB_INSTANCE = COL_INSTANCE_NAME;
-	private static final int SHEET_LABEL = COL_LABEL;
+private static final int SHEET_ONTOLOGY = COL_NAMESPACE_URI;
+private static final int SHEET_CLASS = COL_CLASS_ID;
+private static final int SHEET_PROPERTY = COL_PROPERTY_ID;
+private static final int SHEET_INDIVIDUAL = COL_INDIVIDUAL_ID;
+private static final int SHEET_SHAPE = COL_SHAPE_ID;
+private static final int SHEET_PROPERTY_CONSTRAINT = COL_SHAPE_ID | COL_PROPERTY_PATH;
+private static final int SHEET_SETTING = COL_SETTING_NAME;
+private static final int SHEET_DB_INSTANCE = COL_INSTANCE_NAME;
+private static final int SHEET_LABEL = COL_LABEL;
 ```
 
 Each field is a bit string that represents a different type of sheet (i.e. tab) in the workbook.
