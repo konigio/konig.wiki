@@ -130,7 +130,7 @@ For each type of sheet, there is a method that loads a single row of data from t
 and stores it in the `Graph`.
 
 Here's a list of those methods...
-```
+
 * loadClassRow
 * loadGoogleCloudSqlInstanceRow
 * loadIndividualRowRow
@@ -140,7 +140,7 @@ Here's a list of those methods...
 * loadPropertyRow
 * loadSettingsRow
 * loadShapeRow
-```
+
 You'll need to add some code that reads the value for the new column you want to support.
 
 Consider, for example, the following snippet from `loadOntologyRow`...
