@@ -407,4 +407,4 @@ private void loadSheet(SheetInfo info) throws SpreadsheetException {
 }
 ```
 
-You'll need to add a new case for your the new type of sheet that you want to support
+You'll need to add a case for the new type of sheet that you want to support
