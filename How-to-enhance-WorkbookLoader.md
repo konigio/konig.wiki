@@ -25,7 +25,7 @@ Let's take a closer look at each of these tasks.
 There are static fields for the names that appear in the column headers.
 Here's a partial list of those static fields...
 
-```
+```java
 private static final String ONTOLOGY_NAME = "Ontology Name";
 private static final String COMMENT = "Comment";
 private static final String NAMESPACE_URI = "Namespace URI";
@@ -42,7 +42,7 @@ The `Worker` inner class has a collection of fields that store the positions (i.
 
 Here's a partial listing of those fields...
 
-```
+```java
 private int ontologyNameCol = UNDEFINED;
 private int ontologyCommentCol = UNDEFINED;
 private int namespaceUriCol = UNDEFINED;
@@ -221,7 +221,7 @@ backward compatibility.
 
 The `WorkbookLoader` class contains the following static fields:
 
-```
+```java
 private static final int SHEET_ONTOLOGY = COL_NAMESPACE_URI;
 private static final int SHEET_CLASS = COL_CLASS_ID;
 private static final int SHEET_PROPERTY = COL_PROPERTY_ID;
@@ -244,7 +244,7 @@ The `sheetType` method scans the header row of a given sheet and returns the bit
 
 Here's the implementation:
 
-```
+```java
 private int sheetType(Sheet sheet) {
   int rowNum = sheet.getFirstRowNum();
 
