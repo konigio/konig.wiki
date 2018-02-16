@@ -305,15 +305,15 @@ Update the switch statement to include cases for the columns that you introduced
 The `WorkbookLoader$Worker` class contains methods that load data for a single row of each type of sheet.
 For instance, it has the following methods:
 
-* `loadGoogleCloudSqlInstanceRow`
-* `loadSettingsRow`
-* `loadLabelRow`
-* `loadPropertyConstraintRow`
-* `loadShapeRow`
-* `loadIndividualRow`
-* `loadPropertyRow`
-* `loadClassRow`
-* `loadOntologyRow`
+* loadGoogleCloudSqlInstanceRow
+* loadSettingsRow
+* loadLabelRow
+* loadPropertyConstraintRow
+* loadShapeRow
+* loadIndividualRow
+* loadPropertyRow
+* loadClassRow
+* loadOntologyRow
 
 You'll need to add a similar method for the new type of sheet that you want to support.
 Take a look at the above methods for inspiration.  See also 
@@ -326,15 +326,15 @@ For each type of sheet, there is a method that loads all rows from a sheet of th
 
 In particular, we have the following methods:
 
-* `loadSettings`
-* `loadLabels`
-* `loadPropertyConstraints`
-* `loadIndividuals`
-* `loadProperties`
-* `loadClasses`
-* `loadOntologies`
-* `loadShapes`
-* `loadGoogleCloudSqlInstance`
+* loadSettings
+* loadLabels
+* loadPropertyConstraints
+* loadIndividuals
+* loadProperties
+* loadClasses
+* loadOntologies
+* loadShapes
+* loadGoogleCloudSqlInstance
 
 You will need to implement a similar method for the new type of sheet that you want to support.
 
