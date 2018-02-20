@@ -28,7 +28,8 @@ private WorkbookToTurtleRequest workbookToTurleRequest() {
   return request;
 }
 ```
-Update this method so that the request captures the directory that you introduced in Step 1.
+Update this method so that the request captures the directory that you introduced in Step 1.  This will typically involve enriching [WorkbookProcessor](https://github.com/konigio/konig/blob/ae9d9bf2cf5ec4127c76f0796e43dcf0bdf27902/konig-maven-common/src/main/java/io/konig/maven/WorkbookProcessor.java) to supply the directory from the Mojo configuration within 
+the maven project. 
 
 # 3. Update the `transform` method
 
