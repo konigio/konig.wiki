@@ -8,13 +8,13 @@ To enhance `WorkbookToTurtleTransformer` so that it will export a new type of re
 
 The sections below give details for each step.
 
-# 1. Enrich `WorkbookToTurtleRequest`
+### 1. Enrich `WorkbookToTurtleRequest`
 
 [WorkbookToTurtleRequest](https://github.com/konigio/konig/blob/e2d3ccf32efeda6ae0c237e8f0244521af95a429/konig-schemagen/src/main/java/io/konig/showl/WorkbookToTurtleRequest.java) 
 encapsulates the workbook `File` that must be loaded and the output directories 
 into which Turtle files will be saved.  Enrich the `WorkbookToTurtleRequest` class by adding a new field (plus getters and setters) for the directory that will hold Turtle files for the new type of resource.
 
-# 2. Update `KonigSchemagenMojo`
+### 2. Update `KonigSchemagenMojo`
 
 The `KonigSchemagenMojo` class contains the following method that builds the request object. 
 
@@ -31,7 +31,7 @@ private WorkbookToTurtleRequest workbookToTurleRequest() {
 Update this method so that the request captures the directory that you introduced in Step 1.  This will typically involve enriching [WorkbookProcessor](https://github.com/konigio/konig/blob/ae9d9bf2cf5ec4127c76f0796e43dcf0bdf27902/konig-maven-common/src/main/java/io/konig/maven/WorkbookProcessor.java) to supply the directory from the Mojo configuration within 
 the maven project. 
 
-# 3. Update the `transform` method
+### 3. Update the `transform` method
 
 The `transform` method of `WorkbookToTurtleTransformer` uses `TurtleGenerator` to emit Turtle files for various
 resource types.  Here's a snippet that shows the design pattern...
