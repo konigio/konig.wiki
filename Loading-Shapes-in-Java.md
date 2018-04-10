@@ -16,7 +16,7 @@ Then you can access Java `Shape` objects using methods provided by the `shapeMan
 
 The first line in the snippet above is important.  It configures your application or test case so that it knows how to map RDF classes to Java classes.  
 
-Use `MultiCloudShapeConfig.init()` if your application or test cases uses both AWS and Google Cloud Platform.
+Use `MultiCloudShapeConfig.init()` if your application or test case uses both AWS and Google Cloud Platform.
 
 If you are only using AWS, then you could use `AwsShapeConfig.init()` instead.
 Similarly, if you are only using Google Cloud Platform, you could use `GcpShapeConfig.init()`.
