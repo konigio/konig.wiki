@@ -3,7 +3,7 @@ The Konig *Data Catalog* solution breaks down into two logical capabilities:
 1. The ability to generate static HTML pages that comprise the Data Catalog.
 2. The ability to publish those static HTML pages to a web server, also known as the *Content System*.
 
-The *Content System* is a generic application for hosting static files on the web. In other words, the content system can (in principle) host other kinds of artifacts besides Data Catalog web pages.
+The *Content System* is a generic application for hosting static files on the web. In principle, the content system can  host other kinds of artifacts besides Data Catalog web pages.
 
 The Konig *Data Catalog* solution consists of the components shown in the following diagram.
 
