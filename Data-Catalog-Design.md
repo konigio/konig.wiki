@@ -5,7 +5,8 @@ The Konig *Data Catalog* solution breaks down into two logical capabilities:
 
 The *Content System* is a generic application for hosting static files on the web. In other words, the content system can (in principle) host other kinds of artifacts besides Data Catalog web pages.
 
-The Konig *Data Catalog* solution consists of the following components:
+The Konig *Data Catalog* solution consists of the components shown in the following diagram.
+
 ![Data Catalog Components](https://raw.githubusercontent.com/wiki/konigio/konig/images/data-catalog-components.png)
 
 The following table provides a brief description of each component and shows the Maven project that builds that component.
