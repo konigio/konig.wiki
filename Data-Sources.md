@@ -53,7 +53,7 @@ This means that by default, a BigQuery table will have the same name as the loca
 You can override the default values for template parameters by specifying them in the spreadsheet as shown below.
 
 
-![Data Sources in a Spreadsheet](https://raw.githubusercontent.com/wiki/konigio/konig/images/datasource-param.png)
+![Data Source parameter](https://raw.githubusercontent.com/wiki/konigio/konig/images/datasource-param.png)
 
 Notice that parameter values must be quoted.  You can supply multiple name:value pairs separated by commas.
 
