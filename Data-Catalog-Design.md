@@ -16,4 +16,4 @@ The Konig *Data Catalog* solution consists of the following components:
 |**Content System Client**| `konig-content-system-client` | A Java library that can be used to publish files to the *App Engine Content System".|
 |**Content System Maven Plugin**| <code>konig&#8209;content&#8209;system&#8209;maven&#8209;plugin</code> | Allows you to invoke the *Content System Client* from Maven. |
 |**Project Generator**| `konig-maven-project-generator` | A tool which generates maven projects of various sorts.  It includes the ability to generate a project that uses the *Data Catalog Maven Plugin* to build the static HTML files and the *Content System Maven Plugin* to publish those files to the *App Engine Content System* |
-|**Konig Schema Generator Maven Plugin**| `konig-schemagen-maven-plugin` | Allows you to invoke the *Project Generator* from Maven and thereby create a Maven project that will build and publish a data catalog. |
+|**Schema Generator Maven Plugin**| `konig-schemagen-maven-plugin` | Allows you to invoke the *Project Generator* from Maven and thereby create a Maven project that will build and publish a data catalog. |
