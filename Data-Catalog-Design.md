@@ -9,9 +9,9 @@ The Konig *Data Catalog* solution consists of the following components:
 
 |Component |  Maven Project | Description  |
 |----------|----------------|-------------------------------------------------------------|
-|**Data Catalog Generator**| `konig-data-catalog` | Generates static HTML pages that implement the Data Catalog. |
+|**Data&nbsp;Catalog Generator**| `konig-data-catalog` | Generates static HTML pages that implement the Data Catalog. |
 |**Data Catalog Maven Plugin**| `konig-data-catalog-maven-plugin` | Allows you to invoke the *Data Catalog Generator* from Maven. |
-|**Content&nbsp;System&nbsp;Client&nbsp;Common**| `konig-content-system-common` | Code shared between *App Engine Content System*  and *Content System Client* |
+|**Content System Client Common**| `konig-content-system-common` | Code shared between *App Engine Content System*  and *Content System Client* |
 |**App Engine Content System**| `konig-content-system-gae` | An implementation of the Content System in Google App Engine |
 |**Content System Client**| `konig-content-system-client` | A Java library that can be used to publish files to the *Content System Web Application".|
 |**Content System Maven Plugin**| <code>konig&#8209;content&#8209;system&#8209;maven&#8209;plugin</code> | Allows you to invoke the *Content System Client* from Maven. |
