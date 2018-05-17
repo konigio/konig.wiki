@@ -5,7 +5,7 @@ may be times when you need to generate a formula programatically. This article e
 
 We assume that you have a `Graph` that contains information about the semantic model (technically the [t-box](https://en.wikipedia.org/wiki/Tbox)).  
 
-Here's a snippet that shows how to generate a formula within the context of a given `Shape` and a given t-box `Graph`:
+Here's a snippet that shows how to parse a formula within the context of a given `Shape` and a given t-box `Graph`:
 
 ```java
 
