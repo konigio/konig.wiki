@@ -10,6 +10,7 @@ Here's a snippet that shows how to parse a formula within the context of a given
 ```java
 
 // Create a Formula parser
+
 SimpleLocalNameService localNameService = new SimpleLocalNameService();
 localNameService.addAll(tbox);
 NamespaceMap nsMap = new NamespaceMapAdapter(tbox.getNamespaceManager());
@@ -18,7 +19,8 @@ ShapePropertyOracle oracle = new ShapePropertyOracle();
 FormulaParser parser = new FormulaParser(oracle, localNameService, nsMap);
 
 // For a given `Shape` and a string representation of the formula, 
-// you can parse it like this...
+// you can parse the formula like this...
+
 oracle.setShape(shape);
 QuantifiedExpression e = parser.quantifiedExpression(formula);
 
