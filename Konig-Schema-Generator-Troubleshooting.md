@@ -15,7 +15,7 @@ Caused by: io.konig.transform.ShapeTransformException: Failed to match the follo
 This error occurs because the system is not able to find a mapping of the source shapes to some target shape.
 
 This could be a legitimate error because there is no possible way to generate the target shape.  However, it
-may also be the case that you did not intend for the system to attempt to provide a mapping for the target shape.
+may also be the case that you did not intend for the system to attempt to provide a mapping for the target shapes.
 
 In this case, the simplest solution is to disable the schema transformation altogether.  This can be done in two places within the Maven configuration as shown in the examples below.
 
