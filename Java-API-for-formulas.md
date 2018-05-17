@@ -17,7 +17,8 @@ ShapePropertyOracle oracle = new ShapePropertyOracle();
 	
 FormulaParser parser = new FormulaParser(oracle, localNameService, nsMap);
 
-// For a given `Shape` and a string representation of the formula, you can parse it like this...
+// For a given `Shape` and a string representation of the formula, 
+// you can parse it like this...
 oracle.setShape(shape);
 QuantifiedExpression e = parser.quantifiedExpression(formula);
 
