@@ -22,7 +22,7 @@ In this case, the simplest solution is to disable the schema transformation alto
 ## Disable Transforms in AWS
 ```
 <amazonWebServices>
-	<enableAuroraTransform>true</enableAuroraTransform>
+	<enableAuroraTransform>false</enableAuroraTransform>
 </amazonWebServices>
 ```
 
