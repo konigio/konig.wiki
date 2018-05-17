@@ -1,7 +1,7 @@
 `PropertyConstraint` objects use formulas to describe how to compute the value for a given property.
 
 Usually, these formulas are defined by the end user via a semantic model spreadsheet.  On the other hand, there
-may be times when you need to generate a formula programatically. This article explains how to do that.
+may be times when you need to generate a formula programatically. This article explains how to parse a formula that you might have generated.
 
 We assume that you have a `Graph` that contains information about the semantic model (technically the [t-box](https://en.wikipedia.org/wiki/Tbox)).  
 
