@@ -2,7 +2,7 @@ This page contains tips for troubleshooting problems with the Konig Schema Gener
 
 # Failed to match the following properties
 
-Sometimes the Konig Schema Generator fails with stack trace like the following...
+Sometimes the Konig Schema Generator fails with stack trace like this...
 
 ```
 Caused by: io.konig.transform.ShapeTransformException: Failed to match the following properties:
