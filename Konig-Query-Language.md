@@ -54,14 +54,14 @@ Technically, this formula is not valid because we have not specified the namespa
 
 There are several ways to include the namespace to produce a valid formula.  Here a three possibilities:
 
-OPTION 1:  Fully-qualified property names
+## OPTION 1:  Fully-qualified property names
 ```
   .<http://schema.org/givenName>
 ```
 
 You can use a fully-qualified IRI to name the property – enclosed in angle brackets.
 
-OPTION 2: Predefine terms using fully-qualified IRIs
+## OPTION 2: Predefine terms using fully-qualified IRIs
 ```
 @term givenName <http://schema.org/givenName>
 
@@ -70,7 +70,7 @@ OPTION 2: Predefine terms using fully-qualified IRIs
 
 The `@term` directive gives the fully-qualified IRI for `givenName` so that the short name can appear in the formula.
 
-OPTION 3: Prefine terms using Compact IRIs
+## OPTION 3: Prefine terms using Compact IRIs
 ```
 @prefix schema: <http://schema.org/> .
 @term givenName schema:givenName>
