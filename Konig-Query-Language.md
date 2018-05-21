@@ -52,11 +52,11 @@ The dot (`.`) means navigate out from your target node along the edge labeled `g
 
 Technically, this formula is not valid because we have not specified the namespace for the `givenName` property.
 
-There are several ways to include the namespace to produce a valid formula.  Here a three possibilities:
+There are several ways to include the namespace to produce a valid formula.  Here are some possibilities:
 
-## OPTION 1:  Fully-qualified property names
+## OPTION 1:  Use fully-qualified property names
 ```
-  .<http://schema.org/givenName>
+.<http://schema.org/givenName>
 ```
 
 You can use a fully-qualified IRI to name the property – enclosed in angle brackets.
@@ -70,7 +70,16 @@ You can use a fully-qualified IRI to name the property – enclosed in angle bra
 
 The `@term` directive gives the fully-qualified IRI for `givenName` so that the short name can appear in the formula.
 
-## OPTION 3: Prefine terms using Compact IRIs
+## OPTION 3: Use Compact IRIs
+```
+@prefix schema: <http://schema.org/> .
+
+.schema:givenName
+```
+
+You can define a namespace prefix using Turtle synatax as shown above, and then use those prefixes in your formula.
+
+## OPTION 4: Prefine terms using Compact IRIs
 ```
 @prefix schema: <http://schema.org/> .
 @term givenName schema:givenName
@@ -78,7 +87,7 @@ The `@term` directive gives the fully-qualified IRI for `givenName` so that the 
 .givenName
 ```
 
-
+Alternatively, you can use a namespace prefix in the `@term` directive.
 
 
 
