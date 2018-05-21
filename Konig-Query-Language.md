@@ -1,0 +1,1 @@
+The Konig framework extends the W3C SHACL standard in many ways. One of these extensions allow you to provide a formula for properties within a Node Shape.  The formula 
