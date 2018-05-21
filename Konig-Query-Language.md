@@ -73,7 +73,7 @@ The `@term` directive gives the fully-qualified IRI for `givenName` so that the 
 ## OPTION 3: Prefine terms using Compact IRIs
 ```
 @prefix schema: <http://schema.org/> .
-@term givenName schema:givenName>
+@term givenName schema:givenName
 
 .givenName
 ```
