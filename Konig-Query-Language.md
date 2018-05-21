@@ -42,13 +42,41 @@ We want to define the following mappings:
 *  `LAST_NAME` ↦ `<http://schema.org/familyName>`
 
 Consider the mapping of `FIRST_NAME`.  To obtain the value of this property from the 
-canonical model (in this case defined by Schema.org), you would start from a Person node and then navigate out to the `givenName` property.  That traversal can be expressed by a formula like this:
+canonical model (in this case defined by *Schema.org*), you would start from a Person node and then navigate out to the `givenName` property.  That traversal can be expressed by a formula like this:
 
 ```
    .givenName
 ```
 
 The dot (`.`) means navigate out from your target node along the edge labeled `givenName`.
+
+Technically, this formula is not valid because we have not specified the namespace for the `givenName` property.
+
+There are several ways to include the namespace to produce a valid formula.  Here a three possibilities:
+
+OPTION 1:  Fully-qualified property names
+```
+  .<http://schema.org/givenName>
+```
+
+You can use a fully-qualified IRI to name the property – enclosed in angle brackets.
+
+OPTION 2: Predefine terms using fully-qualified IRIs
+```
+@term givenName <http://schema.org/givenName>
+
+.givenName
+```
+
+The `@term` directive gives the fully-qualified IRI for `givenName` so that the short name can appear in the formula.
+
+OPTION 3: Prefine terms using Compact IRIs
+```
+@prefix schema: <http://schema.org/> .
+@term givenName schema:givenName>
+
+.givenName
+```
 
 
 
