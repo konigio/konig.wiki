@@ -1,4 +1,4 @@
-The Konig framework extends the W3C SHACL standard in many ways. One of these extensions allow you to provide a formula for properties within a Node Shape.  There are two main cases for using formulas: 
+The Konig ontology extends the W3C SHACL standard in several ways. One of these extensions allows you to provide a formula for properties within a Node Shape.  There are two main cases for using formulas: 
 
 1.  Add a *derived* property that is not part of the Shape itself, but which can be computed from other properties in the Shape.
 2.  Define the business logic for an ETL process that will construct the target Shape from other source Shapes.
