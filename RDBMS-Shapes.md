@@ -12,7 +12,7 @@ We often have shapes that are suitable for use in an RDBMS.  Logical shapes and 
 
 You can use Konig to generate `RdbmsNodeShape`s from shapes that are not themselves suitable for use in an RDBMS.  The generated shapes have the same information content as the original shapes.  But they may be restructured in the following ways:
 
-1.  Nested entities will be flattened or replaced with foreign key references.
+1.  Nested entities will be flattened or replaced by association entities with foreign key references.
 2.  Repeated properties will be removed and replaced by association entities.
 3.  Names for properties will be converted to SNAKE_CASE (if necessary).
 
@@ -33,14 +33,14 @@ This can be accomplished in a semantic model workbook by adding a row like this 
 
 The sections below explains the rules that Konig uses when generating an RDBMS Shape.
 
-## Namespace for property names
+## Namespace for SNAKE_CASE names
 The RDBMS Shape Generator will replace property names with SNAKE_CASE when necessary.  The newly minted
-property names will be defined with a namespace specified by a configuration parameter named 
+property names will be defined within a namespace specified by the configuration parameter named 
 `konig.rdbms.columnNamespace`.
 
 For instance, in your Maven configuration you might specify the following property...
 
-```
+```xml
   <properties>
     <konig.rdbms.columnNamespace>http://example.com/ns/alias/</konig.rdbms.columnNamespace>
   </properties>
@@ -82,7 +82,7 @@ The `address` entity will be flattened to produce the following structure in the
 }
 ```
 
-### Naming convention for flattened fields
+#### Naming convention for flattened fields
 
 Konig uses the following conventions for naming flattened fields:
 
@@ -113,6 +113,87 @@ For instance, the `ADDRESS_POSTAL__CODE` property will specify the following for
    .address.postalCode
 ```
 
+### Association Entities
 
-### Foreign Key References
+A nested entity will be flattened only if it has `maxCount = 1`.  If `maxCount` is greater than 1, the nested
+entities will be described by association entities.  There are cases to consider:
+
+1. One-to-Many Relationships
+2. Many-to-Many Relationships
+
+We discuss these cases below.
+
+#### One-to-Many relationships
+
+Suppose you have the following JSON document:
+
+```javascript
+{
+  "id" : "http://example.com/person/alice",
+  "givenName" : "Alice",
+  "familyName" : "Jones",
+  "contactPoint" : [{
+    "contactType" : "HomePhone",
+    "telephone" : "555-123-4567"
+  }, {
+    "contactType" : "MobilePhone",
+    "telephone" : "555-123-9876"
+  }]
+}
+```
+
+This is an example of a one-to-many relationship.  Alice has many phone numbers, but each phone number has only one
+Person who owns it (Alice).
+
+Here are the rules for identifying a one-to-many relationship:
+
+1.  The property through which the child entity is accessed allows for multiple values (`sh:maxCount` is undefined or has a value greater than 1).
+2.  One of the following conditions is satisfied:
+   a. The child entity is not a named individual (`sh:nodeKind` is not `sh:IRI`).
+   b. The child entity is a named individual (`sh:nodeKind = sh:IRI`) but there is only one accessor for the child entity across the universe of all known shapes.
+
+One-to-many relationships are handled by reversing the direction in which the relationship is asserted.  Whereas the origin shape asserts the relationship from parent to child, the RDBMS shapes assert the relationship from child to parent.
+
+Thus, in the example above, the RDBMS representation would split the data into three separate records like this:
+```
+[
+  {
+    "ID" : "http://example.com/person/alice",
+    "GIVEN_NAME" : "Alice",
+    "FAMILY_NAME" : "Jones"
+  }, {
+    "PERSON_FK" : "http://example.com/person/alice",
+    "CONTACT_TYPE" : "HomePhone",
+    "TELEPHONE" : "555-123-4567"
+  }, {
+    "PERSON_FK" : "http://example.com/person/alice",
+    "CONTACT_TYPE" : "MobilePhone",
+    "TELEPHONE" : "555-123-9876"
+  }
+]
+```
+
+Notice that the RDBMS version of the child shape has a reference to the parent given by the `PERSON_FK`property.  
+There are several different scenarios that determine the nature of the parent pointer.
+
+##### Parent Pointers for One-to-Many relationships
+Here are the scenarios:
+
+`Case 1`
+> *The accessor for the child entity does not have an inverse* AND <br/>
+> *The parent entity is a named individual* AND <br/>
+> *No other property on the parent entity has* `konig:primaryKey` *or* `konig:syntheticKey` *as its stereotype*
+
+This is the case illustrated in the example above. The accessor for the child entity is `schema:contactPoint`.  This property does not have an inverse.  The parent entity in the example is the Person (Alice).  She is a named individual identified by the IRI `http://example.com/person/alice` and there is no other property in the parent shape that is designated as the primary key.
+
+In this case, we have the following implementation:
+
+| Feature                 | Rule                              |
+|-------------------------|-----------------------------------|
+| Name of Parent Pointer  | `{parent-owl-class-localname}_FK` |
+| Value of Parent Pointer | The IRI for the parent entity     |
+
+
+
+
 
