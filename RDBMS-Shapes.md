@@ -75,8 +75,8 @@ Konig uses the following conventions for naming flattened fields:
 2. Path elements are separated by double underscores (`__`)
 
 We'll discuss abbreviations later.
-
-In the example above, the postal code of a person is accessed via the following path (in [KQL](Konig Query Language)) from the root Person entity:
+https://github.com/konigio/konig/wiki/Konig-Query-Language
+In the example above, the postal code of a person is accessed via the following path (in [KQL](../Konig_Query_Language)) from the root Person entity:
 ```
   .address.postalCode
 ```
