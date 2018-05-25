@@ -8,7 +8,7 @@ Shapes that satisfy these conditions belong to the OWL class named `konig:RdbmsN
 
 # Generating RDBMS Shapes from other Shapes
 
-We often have shapes that are *not* suitable for use in an RDBMS.  Logical shapes and shapes that describe JSON structures frequently contain nested and/or repeated fields, and those shapes typically use camelCase rather than SNAKE_CASE naming conventions.
+Not all shapes are suitable for use in an RDBMS.  Logical shapes and shapes that describe JSON structures frequently contain nested and/or repeated fields, and those shapes typically use camelCase rather than SNAKE_CASE naming conventions.
 
 You can use Konig to generate `RdbmsNodeShape`s from shapes that are not themselves suitable for use in an RDBMS.  The generated shapes have the same information content as the original shapes.  But they may be restructured in the following ways:
 
