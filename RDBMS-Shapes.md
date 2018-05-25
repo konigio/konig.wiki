@@ -33,6 +33,22 @@ This can be accomplished in a semantic model workbook by adding a row like this 
 
 The sections below explains the rules that Konig uses when generating an RDBMS Shape.
 
+## Namespace for property names
+The RDBMS Shape Generator will replace property names with SNAKE_CASE when necessary.  The newly minted
+property names will be defined with a namespace specified by a configuration parameter named 
+`konig.rdbms.columnNamespace`.
+
+For instance, in your Maven configuration you might specify the following property...
+
+```
+  <properties>
+    <konig.rdbms.columnNamespace>http://example.com/ns/alias/</konig.rdbms.columnNamespace>
+  </properties>
+
+```
+
+With this configuration, the property named `<http://schema.org/givenName>` would be replaced with a new property named `<http://example.com/ns/alias/GIVEN_NAME>`.
+
 ## Handling Nested Entities
 
 Nested properties will be flattened or replaced by foreign key references.  
@@ -75,8 +91,8 @@ Konig uses the following conventions for naming flattened fields:
 2. Path elements are separated by double underscores (`__`)
 
 We'll discuss abbreviations later.
-https://github.com/konigio/konig/wiki/Konig-Query-Language
-In the example above, the postal code of a person is accessed via the following path (in [KQL](./Konig-Query-Language)) from the root Person entity:
+
+In the example above, the postal code of a person is accessed via the following path (in [KQL](./Konig-Query-Language)):
 ```
   .address.postalCode
 ```
@@ -84,5 +100,19 @@ In the example above, the postal code of a person is accessed via the following 
 This path has two elements: `address` and `postalCode`.  Thus, according to the rules, the flattened property is named `ADDRESS__POSTAL_CODE`.
 
 When nested entities are flattened, the generated `RdbmsNodeShape` may end up with a very large number of columns or
-an unacceptably large maximum row size.  
+an unacceptably large maximum row size.  See [Large Rows](#Large-Rows) for a discussion that explains how Konig
+handles these situations.
+
+The `sh:PropertyShape` entities in the generated RDBMS shape will have formula's that provide a mapping to the canonical structure.
+
+If the property in the origin Shape already has a formula, it will be copied to the corresponding property in the RDBMS Shape.  If, on the other hand, the property in the origin Shape does not have a formula, the corresponding property will have a formula given by the path in the origin shape.
+
+For instance, the `ADDRESS_POSTAL__CODE` property will specify the following formula
+
+```
+   .address.postalCode
+```
+
+
+### Foreign Key References
 
