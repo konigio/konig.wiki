@@ -74,9 +74,15 @@ Konig uses the following conventions for naming flattened fields:
 1. Names are converted to SNAKE_CASE
 2. Path elements are separated by double underscores (`__`)
 
-In the example above, the postal code of a person is accessed via the following path (in KQL) from the root Person entity:
+We'll discuss abbreviations later.
+
+In the example above, the postal code of a person is accessed via the following path (in [KQL](Konig Query Language) from the root Person entity:
 ```
   .address.postalCode
 ```
 
 This path has two elements: `address` and `postalCode`.  Thus, according to the rules, the flattened property is named `ADDRESS__POSTAL_CODE`.
+
+When nested entities are flattened, the generated `RdbmsNodeShape` may end up with a very large number of columns or
+an unacceptably large maximum row size.  
+
