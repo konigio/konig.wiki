@@ -3,7 +3,7 @@ The Konig ontology extends the W3C SHACL standard in several ways. One of these 
 1.  Add a *derived* property that is not part of the Shape itself, but which can be computed from other properties in the Shape.
 2.  Define the business logic for an ETL process that will construct the target Shape from other source Shapes.
 
-This article provides an introduction to the Konig Query Language – the language used to express formulas.
+This article provides an introduction to the Konig Query Language (KQL) – the language used to express formulas.
 
 ### Related Languages
 The Konig Query Language borrows features from the following syntaxes:
@@ -11,7 +11,7 @@ The Konig Query Language borrows features from the following syntaxes:
 1. [SPARQL](https://www.w3.org/TR/sparql11-query/) (including [SPARQL Property Paths](https://www.w3.org/TR/sparql11-query/#propertypaths)).
 2. [Gremlin](https://tinkerpop.apache.org/gremlin.html)
 
-It is, first and foremost, a graph traversal language.  Starting from some target node that matches a given Node Shape, KQL allows you to describe a path from that node to some other, equivalent data value.  Or you can construct a value that combines information from several other nodes. 
+KQL is, first and foremost, a graph traversal language.  Starting from some target node that matches a given Node Shape, KQL allows you to describe a path from that node to some other, equivalent data value.  Or you can construct a value that combines information from several other nodes. 
  
 Here's a list of the key features:
 
