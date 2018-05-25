@@ -76,7 +76,7 @@ Konig uses the following conventions for naming flattened fields:
 
 We'll discuss abbreviations later.
 https://github.com/konigio/konig/wiki/Konig-Query-Language
-In the example above, the postal code of a person is accessed via the following path (in [KQL](./Konig_Query_Language)) from the root Person entity:
+In the example above, the postal code of a person is accessed via the following path (in [KQL](./Konig-Query-Language)) from the root Person entity:
 ```
   .address.postalCode
 ```
