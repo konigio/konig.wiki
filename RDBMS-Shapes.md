@@ -87,8 +87,8 @@ The `address` entity will be flattened to produce the following structure in the
 Konig uses the following conventions for naming flattened fields:
 
 1. Names for all path elements will be replaced by abbreviations if a matching abbreviation exists
-1. Names are converted to SNAKE_CASE
-2. Path elements are separated by double underscores (`__`)
+2. Names are converted to SNAKE_CASE
+3. Path elements are separated by double underscores (`__`)
 
 We'll discuss abbreviations later.
 
@@ -149,8 +149,8 @@ Here are the rules for identifying a one-to-many relationship:
 
 1.  The property through which the child entity is accessed allows for multiple values (`sh:maxCount` is undefined or has a value greater than 1).
 2.  One of the following conditions is satisfied:
-   a. The child entity is not a named individual (`sh:nodeKind` is not `sh:IRI`).
-   b. The child entity is a named individual (`sh:nodeKind = sh:IRI`) but there is only one accessor for the child entity across the universe of all known shapes.
+   1. The child entity is not a named individual (`sh:nodeKind` is not `sh:IRI`).
+   2. The child entity is a named individual (`sh:nodeKind = sh:IRI`) but there is only one accessor for the child entity across the universe of all known shapes.
 
 One-to-many relationships are handled by reversing the direction in which the relationship is asserted.  Whereas the origin shape asserts the relationship from parent to child, the RDBMS shapes assert the relationship from child to parent.
 
