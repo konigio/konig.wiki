@@ -41,7 +41,7 @@ class Person {
 
 In this example, we have an object reference through a field named `mother`. 
 
-You can use it like this.
+You can use it like this...
 
 ```java
   Person alice = new Person();
