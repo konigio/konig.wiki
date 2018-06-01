@@ -94,16 +94,30 @@ the pattern:
    ?x konig:id ?x
 ```
 
-It's rather silly to define a property where the *subject* and *object* are always the same.
+It's rather silly to define a property where the *subject* and *object* are always the same because we don't get any new information.
 
 Nevertheless, the `konig:id` predicate does come in handy.  There are times when we want to treat the
 address of an object like a property.  Suppose, for example, that we need to store objects in an RDBMS table. 
 We need a column that holds the object identity.  Through this lens, the object's address looks very much 
 like a property.
 
-For cases where we want to treat the object's address as a property it is convenient to have a predicate
+Similarly, if we want to move seamlessly between the semantic web and Java, we need to treat the object's web 
+address as a property as shown below.
+
+```java
+class Person {
+  URI id;
+  String givenName;
+  String familyName;
+  Person mother;
+}
+```
+
+But *logically* it is not a property of the object.
+
+For cases where we treat the object's address as a property it is convenient to have a predicate
 like `konig:id`.  But we need to understand that it's really a pseudo-property.  We are treating the
-address like a property for convenience.  It's true purpose, however, is to serve as a handle for object
+address like a property only for convenience.  It's true purpose, however, is to serve as a handle for object
 reference.  It does not convey important information about the object itself.
 
 
