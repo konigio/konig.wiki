@@ -31,7 +31,7 @@ This can be accomplished in a semantic model workbook by adding a row like this 
 |-------------------------|---------------|----------------------------|
 |example:RdbmsPersonShape | schema:Person | example:LogicalPersonShape |
 
-The sections below explains the rules that Konig uses when generating an RDBMS Shape.
+The sections below explain the rules that Konig uses when generating an RDBMS Shape.
 
 ## Namespace for SNAKE_CASE names
 The RDBMS Shape Generator will replace property names with SNAKE_CASE when necessary.  The newly minted
