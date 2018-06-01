@@ -39,8 +39,23 @@ class Person {
 }
 ```
 
-In this example, we have an object reference through a field named `mother`.  We can do the same thing
-in the semantic web, but we use the person's IRI address as a reference like this:
+In this example, we have an object reference through a field named `mother`. 
+
+You can use it like this.
+
+```java
+  Person alice = new Person();
+  alice.givenName = "Alice";
+  alice.familyName = "Jones";
+
+  Person bob = new Person();
+  bob.givenName = "Bob";
+  bob.familyName = "Jones";
+  bob.mother = alice;
+```
+In this case, the field `bob.mother` stores a pointer to the memory location of the `alice` object.
+
+We can do a similar thing in the semantic web, but we use the person's IRI address as a reference like this:
 
 ```
 @prefix schema: <http://schema.org/> .
