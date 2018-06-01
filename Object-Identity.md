@@ -1,0 +1,101 @@
+Object identity is a subtle concept.
+
+Consider, for a moment, how identity is handled in Java.  For the purposes of this discussion, 
+consider the `Person` class defined below.
+
+```java
+class Person {
+  String givenName;
+  String familyName;
+}
+```
+
+If `a` and `b` are variables of type `Person`, you can test whether they reference the same object like this:
+
+```java
+if (a == b) {
+   System.out.println("The Person objects are the same");
+} else {
+   System.out.println("The Person objects are different");
+}
+```
+Notice that there is no property that identifies the objects.  As defined above, the Person class defines
+only two properties (`givenName` and `familyName`).  Nevertheless, each Person object has a
+distinct identity.  In Java, the identity of an object is tied to its address in memory which is known to the
+JVM but hidden from the programmer.
+
+In the semantic web, the IRI that identifies an object serves the same function.  It is the address of the object,
+not a property of the object.  However, in this case, the address is not hidden from the user.
+But just because the address is publicly visible, we should not think of it as a property.  The address serves a special function;  it is a handle used to reference the object.
+
+To continue the analogy with Java, let's enrich the `Person` class by adding a reference to the person's mother:
+
+```java
+
+class Person {
+  Person mother;
+  String givenName;
+  String familyName;
+}
+```
+
+In this example, we have an object reference through a field named `mother`.  We can do the same thing
+in the semantic web, but we use the person's IRI address as a reference like this:
+
+```
+@prefix schema: <http://schema.org/> .
+@prefix bio: <http://purl.org/vocab/bio/0.1/> .
+
+<http://example.com/alice> a schema:Person ;
+   schema:givenName "Alice" ;
+   schema:familyName "Jones" .
+
+<http://example.com/bob> a schema:Person ;
+   schema:givenName "Bob" ;
+   schema:familyName "Jones" ;
+   bio:mother <http://example.com/alice> .
+```
+
+We could, of course, turn the address of an object into a property, like this:
+
+```
+<http://example.com/alice> a schema:Person ;
+   konig:id <http://example.com/alice> ;
+   schema:givenName "Alice" ;
+   schema:familyName "Jones" .
+
+```
+
+But that would be redundant.  In the semantic web, information is encoded in triples of the form:
+
+```
+   subject predicate object .
+```
+
+By definition, we are saying that the predicate `konig:id` always follows
+the pattern:
+
+```
+   ?x konig:id ?x
+```
+
+The subject and object are always the same.  So it's rather silly to define such a property.
+
+Nevertheless, the `konig:id` predicate does come in handy.  There are times when we want to treat the
+address of an object like a property.  Suppose, for example, that we need to store objects in an RDBMS table. 
+We need a column that holds the object identity.  Through this lens, the object's address looks very much 
+like a property.
+
+For cases where we want to treat the object's address as a property it is convenient to have a predicate
+like `konig:id`.  But we need to understand that it's really a pseudo-property.  We are treating the
+address like a property for convenience.  It's true purpose, however, is to serve as a handle for object
+reference.  It does not convey important information about the object itself.
+
+
+
+
+
+
+
+
+
