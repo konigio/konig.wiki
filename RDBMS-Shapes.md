@@ -12,8 +12,9 @@ Not all shapes are suitable for use in an RDBMS.  Logical shapes and shapes that
 
 You can use Konig to generate `RdbmsNodeShape`s from shapes that are not themselves suitable for use in an RDBMS.  The generated shapes have the same information content as the original shapes.  But they may be restructured in the following ways:
 
-1.  Nested entities will be flattened or replaced by association entities with foreign key references.
-2.  Repeated properties will be removed and replaced by association entities.
+1.  Nested entities in a one-to-one relationship will be flattened.
+2.  One-to-many relationships will be expressed in the reverse direction (many-to-one).
+3.  Many-to-many relationships will be expressed using association entities.
 3.  Names for properties will be converted to SNAKE_CASE (if necessary).
 
 The `konig:rdbmsOriginShape` relationship expresses the association between an `RdbmsNodeShape` and the original shape from which it was generated.
