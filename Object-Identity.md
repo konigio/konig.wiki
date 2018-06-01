@@ -33,9 +33,9 @@ To continue the analogy with Java, let's enrich the `Person` class by adding a r
 ```java
 
 class Person {
-  Person mother;
   String givenName;
   String familyName;
+  Person mother;
 }
 ```
 
