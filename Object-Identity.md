@@ -19,7 +19,7 @@ if (a == b) {
    System.out.println("The Person objects are different");
 }
 ```
-Notice that there is no property that identifies the objects.  As defined above, the Person class defines
+Notice that there is no property that identifies the objects.  As shown above, the Person class defines
 only two properties (`givenName` and `familyName`).  Nevertheless, each Person object has a
 distinct identity.  In Java, the identity of an object is tied to its address in memory which is known to the
 JVM but hidden from the programmer.
