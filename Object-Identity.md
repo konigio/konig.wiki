@@ -94,7 +94,7 @@ the pattern:
    ?x konig:id ?x
 ```
 
-The subject and object are always the same.  So it's rather silly to define such a property.
+It's rather silly to define a property where the *subject* and *object* are always the same.
 
 Nevertheless, the `konig:id` predicate does come in handy.  There are times when we want to treat the
 address of an object like a property.  Suppose, for example, that we need to store objects in an RDBMS table. 
