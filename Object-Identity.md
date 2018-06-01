@@ -28,7 +28,7 @@ In the semantic web, the IRI that identifies an object serves the same function.
 not a property of the object.  However, in this case, the address is not hidden from view.
 Even though the address is publicly visible, we should not think of it as a property.  The address serves a special function;  it is a handle used to reference the object.
 
-To continue the analogy with Java, let's enrich the `Person` class by adding a reference to the person's mother:
+To continue the Java example, let's enrich the `Person` class by adding a reference to the person's mother:
 
 ```java
 
