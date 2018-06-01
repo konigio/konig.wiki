@@ -53,7 +53,7 @@ You can use it like this.
   bob.familyName = "Jones";
   bob.mother = alice;
 ```
-In this case, the field `bob.mother` stores a pointer to the memory location of the `alice` object.
+The field `bob.mother` stores a pointer to the memory location of the `alice` object.
 
 We can do a similar thing in the semantic web, but we use the person's IRI address as a reference like this:
 
