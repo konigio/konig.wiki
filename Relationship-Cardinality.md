@@ -27,16 +27,19 @@ Function directPropertyCardinality(p)
 
 Initialize owlMax = 0 .
 
-If the domain of p has an owl:maxCardinality constraint on p, then let owlMax be the value given by that constraint.
+  If the domain of p has an owl:maxCardinality constraint on p, then 
+    let owlMax be the value given by that constraint.
 
-Let S be the set of sh:PropertyShape instances whose sh:path ends with p or whose konig:formula is a path
-that ends with p.
+  Let S be the set of sh:PropertyShape instances whose sh:path ends 
+  with p or whose konig:formula is a path that ends with p.
 
-Let shMax be the maximum value of sh:maxCount over the set S.
+  Let shMax be the maximum value of sh:maxCount over the elements of S.
 
-If shMax > owlMax, then throw an Exception.
+  If shMax > owlMax, then throw an Exception.
 
-Return MAX(owlMax, shMax)
+  Return MAX(owlMax, shMax)
+
+End Procedure
 ```
 
 
