@@ -206,7 +206,8 @@ This procedure scans the shapes in a list, finds the subset of shapes that have
 a well-defined `konig:tabularOriginShape`, and adds the appropriate property nodes
 to those shapes.
 
-**Parameters **
+**Parameters**
+
 |Parameter | Description |
 |----------|-------------|
 |`shapeList`| The list of shapes to be scanned.|
