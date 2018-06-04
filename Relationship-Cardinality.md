@@ -25,7 +25,7 @@ The following algorithm computes the cardinality of a directed property.
 ```
 Function directPropertyCardinality(p)
 
-Initialize owlMax = 0 .
+  Initialize owlMax = 0 .
 
   If the domain of p has an owl:maxCardinality constraint on p, then 
     let owlMax be the value given by that constraint.
@@ -39,7 +39,7 @@ Initialize owlMax = 0 .
 
   Return MAX(owlMax, shMax)
 
-End Procedure
+End Function
 ```
 
 
