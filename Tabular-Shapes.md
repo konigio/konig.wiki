@@ -1,49 +1,52 @@
-We say that a SHACL `NodeShape` is suitable for use in an RDBMS if it satisfies the following conditions:
+A *tabular* data source is one which stores information in tables consisting of a collection of rows and columns.
+In practice, there are two main kinds of tabular data sources: 
+
+1. Spreadsheets — typically CSV files persisted in a storage bucket like Amazon S3 or Google Cloud Storage, but also available online in systems like Google Sheets.
+2. Relational Databases
+
+In the Konig ontology, a `TabularNodeShape` is a SHACL `NodeShape` that is suitable for use in a Tabular Data Source. 
+ A `TabularNodeShape` satisfies the following conditions:
 
 1.  There are no nested properties (`sh:shape` is not defined for any property)
 2.  There are no repeated properties (`sh:maxCount` is equal to `1` for all properties)
 3.  The local name of every property is expressed in SNAKE_CASE (all upper case with words separated by underscores)
 
-Shapes that satisfy these conditions belong to the OWL class named `konig:RdbmsNodeShape`.
+# Generating Tabular Shapes from other Shapes
 
-# Generating RDBMS Shapes from other Shapes
-
-Not all shapes are suitable for use in an RDBMS.  Logical shapes and shapes that describe JSON structures frequently contain nested and/or repeated fields, and those shapes typically use camelCase rather than SNAKE_CASE naming conventions.
-
-You can use Konig to generate `RdbmsNodeShape`s from shapes that are not themselves suitable for use in an RDBMS.  The generated shapes have the same information content as the original shapes.  But they may be restructured in the following ways:
+You can use Konig to generate `TabularNodeShape`s from shapes that are not themselves suitable for use in a tabular data source.  The generated shapes have the same information content as the original shapes.  But they may be restructured in the following ways:
 
 1.  Nested entities in a one-to-one relationship will be flattened.
 2.  One-to-many relationships will be expressed in the reverse direction (many-to-one).
 3.  Many-to-many relationships will be expressed using association entities.
 3.  Names for properties will be converted to SNAKE_CASE (if necessary).
 
-The `konig:rdbmsOriginShape` relationship expresses the association between an `RdbmsNodeShape` and the original shape from which it was generated.
+The `konig:tablarOriginShape` relationship expresses the association between an `TabularNodeShape` and the original shape from which it was generated.
 
-To tell Konig that you want it to generate an `RdbmsNodeShape`, you just need to provide a name for the generated shape, and create the relationship to the origin shape.
+To tell Konig that you want it to generate an `TabularNodeShape`, you just need to provide a name for the generated shape, and create the relationship to the origin shape.
 
 Suppose, for example, that you have a logical shape named `example:LogicalPersonShape` and you want to generate `example:RdbmsPersonShape`.  You simply need to assert the following statement...
 ```
-   example:RdmsPersonShape konig:rdbmsOriginShape example:LogicalPersonShape .
+   example:RdmsPersonShape konig:tabularOriginShape example:LogicalPersonShape .
 ```
 
 This can be accomplished in a semantic model workbook by adding a row like this to a *Shapes* sheet...
 
-| Shape Id                | Target Class  | RDBMS Origin Shape         |
+| Shape Id                | Target Class  | TabularOrigin Shape         |
 |-------------------------|---------------|----------------------------|
 |example:RdbmsPersonShape | schema:Person | example:LogicalPersonShape |
 
-The sections below explain the rules that Konig uses when generating an RDBMS Shape.
+The sections below explain the rules that Konig uses when generating an Tabular Shape.
 
 ## Namespace for SNAKE_CASE names
-The RDBMS Shape Generator will replace property names with SNAKE_CASE when necessary.  The newly minted
+The Tabular Shape Generator will replace property names with SNAKE_CASE when necessary.  The newly minted
 property names will be defined within a namespace specified by the configuration parameter named 
-`konig.rdbms.fieldNamespace`.
+`konig.tabular.fieldNamespace`.
 
 For instance, in your Maven configuration you might specify the following property...
 
 ```xml
   <properties>
-    <konig.rdbms.fieldNamespace>http://example.com/ns/alias/</konig.rdbms.fieldNamespace>
+    <konig.tabular.fieldNamespace>http://example.com/ns/alias/</konig.tabular.fieldNamespace>
   </properties>
 
 ```
@@ -56,7 +59,7 @@ Nested properties will be flattened or replaced by foreign key references.
 
 ### Flattening Nested Entities
 
-By default, a nested entity with `sh:maxCount` equal to 1 will be flattened in the generated `RdbmsNodeShape`.
+By default, a nested entity with `sh:maxCount` equal to 1 will be flattened in the generated `TabularNodeShape`.
 
 Consider the following JSON object.
 
@@ -72,7 +75,7 @@ Consider the following JSON object.
 }
 ```
 
-The `address` entity will be flattened to produce the following structure in the `RdbmsNodeShape`:
+The `address` entity will be flattened to produce the following structure in the `TabularNodeShape`:
 ```javascript
 {
    "GIVEN_NAME" : "Alice",
@@ -100,13 +103,13 @@ In the example above, the postal code of a person is accessed via the following 
 
 This path has two elements: `address` and `postalCode`.  Thus, according to the rules, the flattened property is named `ADDRESS__POSTAL_CODE`.
 
-When nested entities are flattened, the generated `RdbmsNodeShape` may end up with a very large number of columns or
+When nested entities are flattened, the generated `TabularNodeShape` may end up with a very large number of columns or
 an unacceptably large maximum row size.  See [Large Rows](#Large-Rows) for a discussion that explains how Konig
 handles these situations.
 
-The `sh:PropertyShape` entities in the generated RDBMS shape will have formula's that provide a mapping to the canonical structure.
+The `sh:PropertyShape` entities in the generated tabular shape will have formula's that provide a mapping to the canonical structure.
 
-If the property in the origin Shape already has a formula, it will be copied to the corresponding property in the RDBMS Shape.  If, on the other hand, the property in the origin Shape does not have a formula, the corresponding property will have a formula given by the path in the origin shape.
+If the property in the origin Shape already has a formula, it will be copied to the corresponding property in the Tabular Shape.  If, on the other hand, the property in the origin Shape does not have a formula, the corresponding property will have a formula given by the path in the origin shape.
 
 For instance, the `ADDRESS_POSTAL__CODE` property will specify the following formula
 
@@ -153,9 +156,9 @@ Here are the rules for identifying a one-to-many relationship:
    a. The child entity is not a named individual (`sh:nodeKind` is not `sh:IRI`).
    b. The child entity is a named individual (`sh:nodeKind = sh:IRI`) but there is only one accessor for the child entity across the universe of all known shapes.
 
-One-to-many relationships are handled by reversing the direction in which the relationship is asserted.  Whereas the origin shape asserts the relationship from parent to child, the RDBMS shapes assert the relationship from child to parent.
+One-to-many relationships are handled by reversing the direction in which the relationship is asserted.  Whereas the origin shape asserts the relationship from parent to child, the tabular shapes assert the relationship from child to parent.
 
-Thus, in the example above, the RDBMS representation would split the data into three separate records like this:
+Thus, in the example above, the tabular representation would split the data into three separate records like this:
 ```
 [
   {
@@ -174,7 +177,7 @@ Thus, in the example above, the RDBMS representation would split the data into t
 ]
 ```
 
-Notice that the RDBMS version of the child shape has a reference to the parent given by the `PERSON_FK`property.  
+Notice that the tabular version of the child shape has a reference to the parent given by the `PERSON_FK`property.  
 There are several different scenarios that determine the nature of the parent pointer.
 
 ##### Parent Pointers for One-to-Many relationships
