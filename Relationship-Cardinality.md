@@ -12,28 +12,32 @@ For purposes of this article, we use the term `directed property` to mean a rela
 and the term `generalized relationship` to mean an abstraction of the relation without regard to the
 direction in which it is expressed.
 
-# Cardinality of a directed property
+# Maximum Cardinality of a directed property
 
 The cardinality of a directed property is the maximum number of values that the property can have.
+The following algorithm computes the cardinality of a directed property.
 
-The cardinality can be computed using the following algorithm.
+| Parameter | Description |
+|-----------|-------------|
+| p         | The property whose maximum cardinality is to be computed |
 
 
-Let `p` be the property whose maximum cardinality is to be returned.
+```
+Function directPropertyCardinality(p)
 
-Initialize `owlMax` = 0 .
+Initialize owlMax = 0 .
 
-If the domain of `p` has an `owl:maxCardinality` constraint on `p`, then let `owlMax` be the value given by that constraint.
+If the domain of p has an owl:maxCardinality constraint on p, then let owlMax be the value given by that constraint.
 
-Let `S` be the set of `PropertyShape` instances whose `sh:path` ends with `p` or whose `konig:formula` is a path
-that ends with `p`.
+Let S be the set of sh:PropertyShape instances whose sh:path ends with p or whose konig:formula is a path
+that ends with p.
 
-Let `shMax` be the maximum value of `sh:maxCount` over the set `S`.
+Let shMax be the maximum value of sh:maxCount over the set S.
 
-If `shMax > owlMax`, then throw an Exception.
+If shMax > owlMax, then throw an Exception.
 
-Return `MAX(owlMax, shMax)`
-
+Return MAX(owlMax, shMax)
+```
 
 
 
