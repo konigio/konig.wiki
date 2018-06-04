@@ -198,6 +198,120 @@ In this case, we have the following implementation:
 | Value of Parent Pointer | The IRI for the parent entity     |
 
 
+# Appendix: Algorithm for generating Tabular Shapes
 
+### generateAllTabularNodeShapes
+
+This procedure scans the shapes in a list, finds the subset of shapes that have
+a well-defined `konig:tabularOriginShape`, and adds the appropriate property nodes
+to those shapes.
+
+**Parameters **
+|Parameter | Description |
+|----------|-------------|
+|`shapeList`| The list of shapes to be scanned.|
+
+
+```
+Procedure generateAllTabularNodeShapes(shapeList)
+
+  Let shapeWriter be a ShapeHandler that writes Shapes to the RDF Graph.
+  
+  For each shape in shapeList do
+    process(shape, ".", "", shapeWriter)
+  End Loop
+  
+End Procedure
+```
+### process
+
+Check the focus shape to see if it has a well-defined `konig:tabularOriginShape`.
+If it does, then add simple properties to the given shape by cloning
+them from the origin shape -- converting names to SNAKE_CASE if necessary.  Flatten
+nested shapes of cardinality 1, invert the direction of the relationship for one-to-many
+relationships, and introduce an association shape for many-to-many relationships.
+
+If the given shape does not have a well-defined `konig:tablarOriginShape`, this
+procedure does nothing.
+
+|Parameter | Description |
+|----------|-------------|
+|`focusShape`| The candidate shape to be processed.|
+|`formulaPath`| A string containing a path to the focusShape -- used as a prefix when constructing the formula for renamed properties. |
+|`flattenPrefix`| A prefix added to names in a flattened shape |
+|`callback` | A callback that receives shapes that are successfully processed as a tabular shape.  Typically, this callback will store the shape description to disk. |
+
+```
+Procedure process(focusShape, formulaPath, flattenPrefix, callback)
+
+  If focusShape.tabularOriginShape is null then 
+    return
+  End If
+  
+  For each PropertyConstraint q in focusShape.tabularOriginShape do
+    
+    If focusShape does not contain a PropertyConstraint with the same predicate as q then
+    
+      If formulaPath.length > 0 then
+        Let p be a deep clone of q.
+      Else
+        Let p = q
+      End If
+      
+      If p.maxCount = 1 then
+        If p.shape is not null then
+        
+          flatten(p, formulaPath, flattenPrefix)
+          
+        Else
+        
+          If the local name of p.predicate is not in SNAKE_CASE then
+            toSnakeCase(p, logicalPath)
+          End If
+          
+          Add p to focusShape
+        
+        End If
+        
+        
+      Else If p.nodeKind = sh:IRI or p.predicate is of type konig:manyToManyRelationship then
+      
+        buildAssociationShape(p, callback)
+        
+      Else If p.shape is not null then
+      
+        buildChildShapeWithParentPointer(p, logicalPath, callback)
+        
+      Else
+        throw Exception
+      End If
+    End If
+    
+  End Loop
+
+  callback.handle(shape)
+
+
+End Procedure
+```
+# toSnakeCase
+this procedure replaces the local name of the given property
+with a SNAKE_CASE variant.  The procedures uses the configuration
+parameter `konig.tabular.fieldNamespace` whose value is the namespace for newly minted
+properties in SNAKE_CASE.
+
+```
+Procedure renameProperty(p)
+  
+  Let localName = p.predicate.localName
+  Let snakeCaseName = SNAKE_CASE(localName)
+  Set p.predicate = konig.tabular.fieldNamespace + snakeCaseName
+  
+  If p.formula is null then
+    Set p.formula = logicalPath + localName
+  End If
+  
+End Procedure
+```
 
 
