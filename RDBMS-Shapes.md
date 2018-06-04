@@ -37,13 +37,13 @@ The sections below explain the rules that Konig uses when generating an RDBMS Sh
 ## Namespace for SNAKE_CASE names
 The RDBMS Shape Generator will replace property names with SNAKE_CASE when necessary.  The newly minted
 property names will be defined within a namespace specified by the configuration parameter named 
-`konig.rdbms.columnNamespace`.
+`konig.rdbms.fieldNamespace`.
 
 For instance, in your Maven configuration you might specify the following property...
 
 ```xml
   <properties>
-    <konig.rdbms.columnNamespace>http://example.com/ns/alias/</konig.rdbms.columnNamespace>
+    <konig.rdbms.fieldNamespace>http://example.com/ns/alias/</konig.rdbms.fieldNamespace>
   </properties>
 
 ```
