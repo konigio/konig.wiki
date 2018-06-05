@@ -8,11 +8,11 @@ Notice that we do not include *many-to-one* in this list.  That's because the de
 is defined without regard to the direction of the relationship.  Any relationship of degree *many-to-one* can
 be viewed as *one-to-many* from the other direction.
 
-For purposes of this article, we use the term `directed property` to mean a relationship expressed in one direction,
-and the term `generalized relationship` to mean an abstraction of the relation without regard to the
+For purposes of this article, we use the term *directed property* to mean a relationship expressed in one direction,
+and the term *generalized relationship* to mean an abstraction of the relation without regard to the
 direction in which it is expressed.
 
-The degree of a relationship is defined with respect to the generalized relationship -- not a directed relationship.
+The degree of a relationship is defined with respect to the generalized relationship -- not a directed property.
 
 # Maximum Cardinality of a directed property
 
