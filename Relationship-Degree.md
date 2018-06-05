@@ -14,6 +14,17 @@ direction in which it is expressed.
 
 The degree of a relationship is defined with respect to the generalized relationship -- not a directed property.
 
+# Vocabulary for Relationship Degree
+
+The Konig ontology defines the following terms.
+
+| Term | Description |
+| `konig:relationshipDegree` | A property whose domain is an RDF Property and whose value is a member of the `konig:RelationshipDegree` enumeration. |
+| `konig:RelationshipDegree` | An enumeration class consisting of the following members: <br/> &bull; `konig:OneToOne` <br/> &bull; `konig:OneToMany` <br/> &bull; `konig:ManyToMany` |
+| `konig:OneToOne` | The `RelationshipDegree` that signifies a *one-to-one* relationship |
+| `konig:OneToMany` | The `RelationshipDegree` that signifies a *one-to-many* relationship |
+| `konig:ManyToMany` | The `RelationshipDegree` that signifies a *many-to-many* relationship |
+
 # Maximum Cardinality of a directed property
 
 The maximum cardinality of a directed property is the maximum number of values that the property can have. 
