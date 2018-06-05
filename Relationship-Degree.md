@@ -6,7 +6,7 @@ It is customary to classify relationships according to the following possible de
 
 Notice that we do not include *many-to-one* in this list.  That's because the degree of a relationship
 is defined without regard to the direction of the relationship.  Any relationship of degree *many-to-one* can
-be viewed as `one-to-many` from the other direction.
+be viewed as *one-to-many* from the other direction.
 
 For purposes of this article, we use the term `directed property` to mean a relationship expressed in one direction,
 and the term `generalized relationship` to mean an abstraction of the relation without regard to the
