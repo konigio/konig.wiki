@@ -16,7 +16,10 @@ The degree of a relationship is defined with respect to the generalized relation
 
 # Maximum Cardinality of a directed property
 
-The maximum cardinality of a directed property is the maximum number of values that the property can have.
+The maximum cardinality of a directed property is the maximum number of values that the property can have. 
+An undefined (null) value for the maximum cardinality signifies that there is no upper bound on the number
+of values that are permitted.
+
 The following function computes the cardinality of a directed property.
 
 | Parameter | Description |
