@@ -19,6 +19,7 @@ The degree of a relationship is defined with respect to the generalized relation
 The Konig ontology defines the following terms.
 
 | Term | Description |
+|------|-------------|
 | `konig:relationshipDegree` | A property whose domain is an RDF Property and whose value is a member of the `konig:RelationshipDegree` enumeration. |
 | `konig:RelationshipDegree` | An enumeration class consisting of the following members: <br/> &bull; `konig:OneToOne` <br/> &bull; `konig:OneToMany` <br/> &bull; `konig:ManyToMany` |
 | `konig:OneToOne` | The `RelationshipDegree` that signifies a *one-to-one* relationship |
