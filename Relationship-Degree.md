@@ -30,7 +30,8 @@ Function maxCardinality(p)
   Initialize owlMax = null .
 
   If the domain of p has an owl:maxCardinality constraint on p, then 
-    let owlMax be the value given by that constraint.
+    Let owlMax be the value given by that constraint.
+  End If
 
   Let S be the set of sh:PropertyShape instances whose sh:path ends 
   with p or whose konig:formula is a path that ends with p.
