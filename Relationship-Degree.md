@@ -114,7 +114,21 @@ The following function computes the degree of a generalized relationship.
 ```
 Function degreeOfRelationship(p) 
 
-  Let pMax = maxCardinality(p)
+  If p.relationshipDegree is not null, then
+    Return p.relationshipDegree
+  End If
+
+  Let q be the inverse of p
+
+  If q is not null, then
+    If and q.relationshipDegree is not null, then
+      Return p.relationshipDegree
+    End If
+    Let pMax = inverseMaxCardinality(q)
+  Else
+    Let pMax = maxCardinality(p)
+  End If
+
   Let qMax = inverseMaxCardinality(p)
 
   If pMax=1 and qMax=1 then return OneToOne .
