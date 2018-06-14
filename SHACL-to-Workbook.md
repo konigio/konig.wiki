@@ -1,0 +1,3 @@
+Typically, we generate SHACL statements from the information in a Spreadsheet Workbook.  Sometimes, however, it is convenient to go in the opposite direction -- load a collection of SHACL statements into a Workbook.  This inverse operation is tricky because it is challenging to choose the appropriate template for a given `DataSource` or to determine which custom parameters need to be passed to the template.
+
+This article explains how Konig addresses these challenges.
