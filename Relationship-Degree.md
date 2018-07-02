@@ -188,122 +188,120 @@ Function owlMaxCardinality(p)
     p owl:inverseOf q
     q owl:inverseOf p
 
- If q exists and q is an InverseFunctional Property, then return 1
 
- Let R be the set of set
+  Let maxCardinality = MAX(p^owl:onProperty/maxCardinality)
+  Let qualifiedMaxCardinality = MAX(p^owl:onProperty/qualifiedMaxCardinality)
+
+  return MAX(maxCardinality, qualifiedMaxCardinality)
+
 End Function
+```
+
+The pseudocode above utilizes a SPARQL property paths to compute the
+`maxCardinality` and `qualifiedMaxCardinality`.
+
+For instance, the property path
+```
+  p^owl:onProperty/maxCardinality
+```
+
+can be rendered as follows in Java:
+
+```java
+  g.v(p).in(OWL.onProperty).out(OWL.maxCardinality).toValueList();
 ```
 
 # Maximum Cardinality in SHACL
-The maximum cardinality of a property in the context of a given Shape is given by the
+The maximum cardinality of a property path in the context of a given Shape is given by the
 `sh:maxCount` property.
 
-The maximum cardinality of a property in general
+The following function computes this largest such value over all shapes.
 
-The following function computes the cardinality of a directed property.
 
 | Parameter | Description |
-|-----------|-------------|
-| p         | The property whose maximum cardinality is to be computed |
-
+|---|---|
+| p | A SHACL property path whose `maxCount` over all shapes will be returned. |
 
 ```
-Function maxCardinality(p)
+Function shMaxCount(p)
 
-  Initialize owlMax = null .
+  Let max = 0
+  For each NodeShape s, do
+    For each PropertyNode q listed as a property of s, do
+      If q.path ends with p, and q.maxCount is defined, then
+        Let max = MAX(max, q.maxCount)
+      End If
+    End Loop
+  End Loop
 
-  If the domain of p has an owl:maxCardinality constraint on p, then
-    Let owlMax be the value given by that constraint.
+  Let i be the inverse of p
+
+  If i exists, then
+    Set max = MAX(max, ^i)
   End If
 
-  Let S be the set of sh:PropertyShape instances whose sh:path ends
-  with p or whose konig:formula is a path that ends with p.
+  If max = 0, then return null
 
-  Let shMax be the maximum value of sh:maxCount over the elements of S.
-
-  If shMax is null and owlMax is null then return null .
-
-  If owlMax is null then
-    Set owlMax = 0
-  End If
-
-  If shMax is null then
-    Set shMax = 0
-  End If
-
-  If shMax > owlMax then throw an Exception.
-
-  Return MAX(owlMax, shMax)
+  return max
 
 End Function
 ```
 
-# Maximum Cardinality of an Inverse Property
+# Computing Relationship Degree
 
-The following function computes the cardinality of a directed relationship in the
-opposite direction from a given property.
-
-| Parameter | Description |
-|-----------|-------------|
-| p         | The property whose inverse cardinality will be returned |
+The following function computes the relationship degree of a given property p.
 
 ```
-Function inverseMaxCardinality(p)
+Function relationshipDegree(p)
 
-  Let q be the inverse of p
-  Let qMax = 1
-
-  If q is not null then
-    Let qMax = maxCardinality(q)
+  If p.relationshipDegree is defined, then
+    return p.relationshipDegree
   End If
 
-  Let S be the set of PropertyNode instances whose path ends
-  with ^p or whose formula is a path that ends with ^p .
+  Let q be the inverse of p.
 
-  Let shMax = 1
-  If S is not empty then
-    Let shMax be the maximum value of sh:maxCount over the elements of S
-    (with the understanding that a null maxCount indicates an unbounded cardinality)
-  End If
+    Let left = null
+    If q exists, then
 
-  return MAX(qMax, shMax)
+      If q.relationshipDegree = konig:OneToOne, then
+        return konig:OneToOne
+      Else If q.relationshipDegree = konig:OneToMany, then
+        return konig:ManyToOne
+      Else If q.relationshipDegree = konig:ManyToOne, then
+        return konig:OneToMany
+      Else If q.relationshipDegree = konig:ManyToMany, then
+        return konig:ManyToMany
+      End If
 
-End Function
-```
-
-# Degree of a Generalized Relationship
-
-The following function computes the degree of a generalized relationship.
-
-| Parameter | Description |
-|-----------|-------------|
-| p         | A property that describes one direction of the generalized relationship |
-
-```
-Function degreeOfRelationship(p)
-
-  If p.relationshipDegree is not null, then
-    Return p.relationshipDegree
-  End If
-
-  Let q be the inverse of p
-
-  If q is not null, then
-    If and q.relationshipDegree is not null, then
-      Return p.relationshipDegree
+      Set left = MAX(owlMaxCardinality(q), shMaxCount(q))
     End If
-    Let pMax = inverseMaxCardinality(q)
-  Else
-    Let pMax = maxCardinality(p)
+
+    Set left = MAX(left, shMaxCount(^p))
+
+  Let right = MAX(owlMaxCardinality(p), shMaxCount(p))
+
+  If left=1 and right=1, then return konig:OneToOne
+  Else If left=1 and right!=1, then return konig:OneToMany
+  Else If left!=1 and right=1, then return konig:ManyToOne
+  Else If left!=1 and right!=1, then return konig:ManyToMany
+
+End Function
+```
+
+In the functions listed above, the `MAX` function is implemented as follows:
+
+```
+Function MAX(a, b)
+
+  If a is not null and b is not null, then
+    If a > b, then return a
+    Else return b
   End If
 
-  Let qMax = inverseMaxCardinality(p)
+  If a is not null, then return a
 
-  If pMax=1 and qMax=1 then return OneToOne .
+  If b is not null, then return b
 
-  If pMax=1 or qMax=1 then return OneToMany .
-
-  return ManyToMany
-
+  return null
 End Function
 ```
