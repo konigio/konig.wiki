@@ -54,14 +54,14 @@ where `target-table-name` is the name of the target table to be populated by the
 When triggering a pipeline, one must supply a value for the "environment" parameter.  Typically the value will be `dev`, `test`, `staging`, or `prod`.  This parameter is necessary so that the pipeline will know which bucket to use when fetching inbound files.
 
 ## Triggering a Pipeline from the GCP Console
-See [Using the GCP Console](https://cloud.google.com/dataflow/docs/guides/templates/executing-templates#using-the-gcp-console) for instructions about triggering pipeline from the console.  
+See [Using the GCP Console](https://cloud.google.com/dataflow/docs/guides/templates/executing-templates#using-the-gcp-console) for instructions about triggering a pipeline from the console.  
 
 The console will present a form where you can enter the name of the environment before submitting the job.
 
 ## Triggering a Pipeline via the REST API
 See [Using the REST API](https://cloud.google.com/dataflow/docs/guides/templates/executing-templates#using-the-rest-api) for instructions that explain how to trigger a pipeline via the REST API.
 
-In a nutshell, you will need to execute an HTTP POST request to
+In a nutshell, you will need to submit an HTTP POST request to
 
 ```
 https://dataflow.googleapis.com/v1b3/projects/{gcpProjectId}/templates:launch?gcsPath=gs://{batchEtlBucketName}/templates/{templateName}
