@@ -45,10 +45,10 @@ Consequently, one may trigger a pipeline either via the Google Cloud Platform Co
 The name of a Dataflow Template conforms to the following pattern:
 
 ```
-   {target-table-name}.BatchPipeline
+   {target-dataset}-{target-table-name}-BatchPipeline
 ```
 
-where `target-table-name` is the name of the target table to be populated by the pipeline.  For example, suppose that the target table is `gbi-uk.InvoiceHeader`.  Then the name of the Dataflow Template would be `gbi-uk.InvoiceHeader.BatchPipeline`.
+where `target-table-name` is the name of the target table to be populated by the pipeline.  For example, suppose that the target table is `gbi-uk.InvoiceHeader`.  Then the name of the Dataflow Template would be `gbi-uk-InvoiceHeader-BatchPipeline`.
 
 
 When triggering a pipeline, one must supply a value for the "environment" parameter.  Typically the value will be `dev`, `test`, `staging`, or `prod`.  This parameter is necessary so that the pipeline will know which bucket to use when fetching inbound files.
