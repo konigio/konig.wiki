@@ -32,7 +32,7 @@ Once you installed the project please follow the below instruction to deploy the
 
 # How to undeploy
 
-To tear-down the deployed resources and this will delete the pipeline objects from the storage bucket
+This will tear-down the deployed resources and also delete all the objects from the storage bucket
 
 ```
  cd /target/deploy 
