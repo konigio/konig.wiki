@@ -1,7 +1,7 @@
 
 # How to Deploy
 
-Once installed the project please follow the below instruction to deploy the google cloud resources and dataflow pipeline template
+Once you installed the project please follow the below instruction to deploy the google cloud resources and dataflow pipeline template
 
 ```
  cd /target/deploy 
