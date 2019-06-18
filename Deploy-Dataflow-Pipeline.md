@@ -30,6 +30,18 @@ Once you installed the project please follow the below instruction to deploy the
 
  region - Region for deploying your Cloud Dataflow template
 
+# How to undeploy
+
+To tear-down the deployed resources and this will delete the pipeline objects from the storage bucket
+
+```
+ cd /target/deploy 
+
+ mvn install exec:exec -Pundeploy-all -DenvironmentName=${environment}
+
+```
+environment - The name of the environment; typically one of (dev, test, stage, prod)
+
 # Configuration Details
 
 You can find the maven configuration in `/target/deploy/pom.xml` and the maven profile is `deploy-all`. it has the configuration to execute the below : 
