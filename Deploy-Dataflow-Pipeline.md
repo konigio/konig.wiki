@@ -12,6 +12,8 @@ Once you installed the project please follow the below instruction to deploy the
 
 # Setting Optional parameters
 
+If you are not setting this optional parameters the Cloud Dataflow service determines the default value 
+
 ```
  cd /target/deploy 
 
